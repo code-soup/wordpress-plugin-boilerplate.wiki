@@ -3,8 +3,12 @@
 - Requirements
 - Installation instructions
 - Configuration
-- Project hierarchy
+- Project structure
 - Hooking up with $hooker
 - CSS mixins documentation
 - Using traits
 - Best practices
+
+- Image optimisation
+- SVG sprite
+- Plugin constants

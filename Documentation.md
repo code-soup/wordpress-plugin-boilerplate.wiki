@@ -60,15 +60,72 @@ Integrates PHP namespacing and PSR-4 autoloader for better experience.
 
 # Installation instructions
 
+1. Fork or clone repository in your local dir, eg:
+```shell
+~/wp-content/plugins/your-plugin-name/
+```
+Run `git clone git@github.com:code-soup/wordpress-plugin-boilerplate.git .` in that local dir via terminal.
+All the following commands need to be run in this folder via terminal.
+
+2. Remove template git repo & start fresh (one command at a time)\
+`rm -rf .git`\
+`git init`\
+`git add .`\
+`git commit -am 'init'`
+
+3. Update `wppb` namespace in `composer.json`, `run.php` and `includes` folder files.
+
+4. Update plugin details (PLUGIN_NAME, PLUGIN_VERSION and PLUGIN_TEXT_DOMAIN) in `run.php`.
+
+5. Update plugin details (Name, Description, etc..) in `index.php` file header.
+
+6. Install PHP dependencies\
+`composer install`
+
+7. Install node packages\
+`yarn`
+
+8. Make a copy of `/src/config.js`, rename it to `/src/config-local.js` and update paths to your local environment.
+
+9. Create initial build\
+`yarn build`
+
+10. Go to `wp-admin/plugins.php` and activate your plugin.
+
 <br>
 <br>
 <br>
 
 # Configuration options
 
+This is done in config-local.js
+* `entry` - setup root files of scripts and styles for frontend & backend
+* `openBrowserOnWatch` — Open a browser tab with local devUrl on `yarn start` compile, set to `true` or `false`
+* `showErrorsInBrowser` — Webpack errors will be shown on frontend if set to `true`, otherwise errors will only be shown in CLI
+* `useSSLinDev` — If your site uses uses SSL (https) set this to `true`
+* `publicPath` — file path to the plugin
+* `devUrl` — `localhost` or custom domain name for local development
+* `proxyPort` — Set a port to use on `yarn start`
+* `watch` — folders/files to include in live reload
+
+## Build commands
+* `yarn start` — Start your development process, this will compile and live reload your browser or inject css when possible while in development
+* `yarn build` — Compile and optimize the files
+* `yarn build:prod` — Compile and optimize assets for production (minify css/js and run image optimization)
+
+
+### Additional commands
+* `yarn clean` — Remove your `dist` folder
+* `yarn reinit` — Remove your `dist` and `node_modules` folder and reinstall node dependencies
+* `yarn lint` — Run ESLint/Stylelint against your source files and build scripts
+* `yarn lint:scripts` — Run ESLint against your source files and build scripts
+* `yarn lint:styles` — Run Stylelint against your source files
+
 <br>
 <br>
 <br>
+
+
 
 # Project structure
 

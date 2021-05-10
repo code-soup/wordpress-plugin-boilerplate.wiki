@@ -100,7 +100,7 @@ p {
 <br>
 
 ### 2. font-family
-Use one of the font-families predefined in the variables.scss file. Default values for font-weight is 400, and font-style: normal
+Use one of the font-families predefined in the variables.scss file. Default values for font-weight is 400, and font-style is "normal"
 
 Usage:
 ```scss

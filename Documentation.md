@@ -48,7 +48,7 @@ Integrates PHP namespacing and PSR-4 autoloader for better experience.
 
 # Requirements
 * [WordPress](https://wordpress.org/) >= 5.0
-* [PHP](http://php.net/manual/en/install.php) >= 7.1
+* [PHP](http://php.net/manual/en/install.php) >= 7.3
 * [MySQL](https://www.mysql.com/) >= 5.0.0
 * [Composer](https://getcomposer.org/download/)
 * [Node.js](http://nodejs.org/) >= 12.6.x
@@ -73,9 +73,9 @@ All the following commands need to be run in this folder via terminal.
 `git add .`\
 `git commit -am 'init'`
 
-3. Update `wppb` namespace in `composer.json`, `run.php` and `includes` folder files.
+3. Update `wppb` namespace in `composer.json`, `index.php`, `run.php` and `includes` folder files.
 
-4. Update plugin details (PLUGIN_NAME, PLUGIN_VERSION and PLUGIN_TEXT_DOMAIN) in `run.php`.
+4. Update plugin details (PLUGIN_PREFIX, PLUGIN_NAME, PLUGIN_VERSION and PLUGIN_TEXT_DOMAIN) in `/includes/Utils.php`.
 
 5. Update plugin details (Name, Description, etc..) in `index.php` file header.
 
@@ -105,6 +105,7 @@ This is done in config-local.js
 * `useSSLinDev` — If your site uses uses SSL (https) set this to `true`
 * `publicPath` — file path to the plugin
 * `devUrl` — `localhost` or custom domain name for local development
+* `proxyUrl` — Set a URL to use on `yarn start`
 * `proxyPort` — Set a port to use on `yarn start`
 * `watch` — folders/files to include in live reload
 

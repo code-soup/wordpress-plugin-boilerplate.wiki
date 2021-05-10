@@ -5,7 +5,7 @@
 - Configuration options 
 - Project structure
 - Hooking up with $hooker
-- CSS mixins/functions documentation and demo
+- CSS mixins/functions documentation with demo
 - Using traits
 - Best practices
 - Image optimisation, included but you better do it on your own before dropping files to images folder

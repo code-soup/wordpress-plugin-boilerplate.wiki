@@ -47,6 +47,12 @@ Integrates PHP namespacing and PSR-4 autoloader for better experience.
 <br>
 
 # Requirements
+* [WordPress](https://wordpress.org/) >= 5.0
+* [PHP](http://php.net/manual/en/install.php) >= 7.1
+* [MySQL](https://www.mysql.com/) >= 5.0.0
+* [Composer](https://getcomposer.org/download/)
+* [Node.js](http://nodejs.org/) >= 12.6.x
+* [Yarn](https://yarnpkg.com/en/docs/install)
 
 <br>
 <br>

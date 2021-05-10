@@ -6,6 +6,8 @@
 6. [Project structure](#project-structure)
 7. [Hooking up with $hooker](#hooking-up-with-hooker)
 8. [SCSS](#scss)
+	1. [Mixins](#mixins)
+	2. [Functions](#functions)
 9. [Using traits](#using-traits)
 10. [Best practices](#best-practices)
 11. [Image optimisation](#image-optimisation)
@@ -66,7 +68,7 @@
 # SCSS
 CSS mixins & functions documentation with demo
 
-## MIXINS
+## Mixins
 
 ### 1. font-size
 Use pixel values taken from image editing software and turn those into relative css units.
@@ -227,7 +229,7 @@ Output:
 <br>
 <br>
 
-## FUNCTIONS
+## Functions
 
 ### 1. get-bp
 Shorthand for media queries. Can be used with predefined breakpoint names in variables.scss or with a pixel value. This one is creted with mobile first approach so it generates min-width rule by default. But if 0 is added as a second param it uses max-width.

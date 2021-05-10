@@ -24,12 +24,23 @@
 <br>
 
 # About
+This is simplified fork of [WordPress Plugin Boilerplate](https://github.com/DevinVinson/WordPress-Plugin-Boilerplate).
+Includes a Webpack build script and webpack-dev-server for local development.
+Integrates PHP namespacing and PSR-4 autoloader for better experience.
 
 <br>
 <br>
 <br>
 
 # Features
+- PHP namespacing and PSR-4 autoloader
+- Webpack
+- Webpack dev server for live reloading
+- ES6 with Babel for JavaScript
+- ESLint
+- Stylelint
+- Sass / SCSS for stylesheets
+- SVG Sprites
 
 <br>
 <br>

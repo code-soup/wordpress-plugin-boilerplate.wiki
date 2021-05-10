@@ -9,7 +9,15 @@
 7. [Hooking up with $hooker](#hooking-up-with-hooker)
 8. [SCSS](#scss)
     1. [Mixins](#mixins)
+		1. [Font Size](#font-size)
+		2. [Font Family](#font-family)
+		3. [Input Placeholder](#input-placeholder)
+		4. [Link Colors](#link-colors)
+		5. [IE 10-11](#ie10-11)
     2. [Functions](#functions)
+		1. [Color](#get-color)
+		2. [Width](#span)
+		3. [Gutter](#gutter)
 9. [Using traits](#using-traits)
 10. [Best practices](#best-practices)
 11. [Image optimisation](#image-optimisation)
@@ -143,7 +151,11 @@ This is done in config-local.js
 <br>
 
 # SCSS
-CSS mixins & functions documentation with demo
+Include scss files you want to use to styles root folder (/src/styles/), admin styles are included in admin.scss, and front-end files are included in main.scss.
+
+Predefined plugin style values can be found in the /src/styles/_utils/_variables.scss file. It contains basic settings for grid, fonts, colors and breakpoints.
+
+<br>
 
 ## Mixins
 
@@ -177,7 +189,7 @@ p {
 <br>
 
 ### 2. font-family
-Use one of the font-families predefined in the variables.scss file. Default values for font-weight is 400, and font-style is "normal"
+Use one of the font-families predefined in the variables.scss file. Default values for `font-weight` is `400`, and `font-style` is `normal`
 
 Usage:
 ```scss
@@ -279,7 +291,7 @@ a:hover {
 <br>
 
 ### 5. ie10-11
-Target IE10/IE11 browser with media query
+Target IE10 & IE11 browser with media query
 
 Usage:
 ```scss
@@ -308,69 +320,7 @@ Output:
 
 ## Functions
 
-### 1. get-bp
-Shorthand for media queries. Can be used with predefined breakpoint names in variables.scss or with a pixel value. This one is creted with mobile first approach so it generates min-width rule by default. But if 0 is added as a second param it uses max-width.
-
-Usage:
-```scss
-@include breakpoint( 1320px ) {
-  $content
-}
-```
-or
-```scss
-@include breakpoint( get_bp( $predifined-name ) ) {
-  $content
-}
-```
-or
-```scss
-@include breakpoint( get_bp( $predifined-name 0 ) ) {
-  $content
-}
-```
-Example 1:
-```scss
-@include breakpoint( 1320px ) {
-  .my-rule { display: none; }
-}
-```
-Output 1:
-```css
-@media ( min-width: 1320px ) {
-  .my-rule { display: none; }
-}
-```
-Example 2:
-```scss
-@include breakpoint( get_bp('laptop-l') ) {
-  .my-rule { display: none; }
-}
-```
-Output 2:
-```css
-@media ( min-width: 1320px ) {
-  .my-rule { display: none; }
-}
-```
-Example 3:
-```scss
-@include breakpoint( get_bp('laptop-l') 0 ) {
-  .my-rule { display: none; }
-}
-```
-Output 3:
-```css
-@media ( min-width: 0px ) and ( max-width: 1320px ) {
-  .my-rule { display: none; }
-}
-```
-
-<br>
-<br>
-
-
-### 2. get-color
+### 1. get-color
 Use one of the colors predefined in the variables.scss file. Works with any color based css property.
 
 Usage:
@@ -394,7 +344,7 @@ background-color: #000;
 <br>
 <br>
 
-### 3. span
+### 2. span
 Calculate element width based on a grid. Number of columns can be changed and it is set to 12 by default in the variables.scss file.
 
 Usage:
@@ -440,8 +390,8 @@ Output:
 <br>
 <br>
 
-### 4. gutter
-Usually used for element spacing in the flex layout. Calculates padding between elements i.e. gutter width is based on the gutter value predefined in the variables.scss file. Has an optional attribute to calculate only a half of the actual predefined settings which is useful for laying out elements next to each other.
+### 3. gutter
+Usually used for element spacing in a `flex` layout. Calculates padding between elements i.e. gutter width is based on the gutter value predefined in the variables.scss file. Has an optional attribute to calculate only a half of the actual predefined settings which is useful for laying out elements next to each other.
 
 Usage:
 ```scss
@@ -470,7 +420,7 @@ Predefind gutter value of 20px in variables.scss
 .row {
   margin-left: - gutter(true);
   margin-right: - gutter(true);
-  display: felx;
+  display: flex;
 }
 
 .row > [class^="col-"] {
@@ -548,7 +498,61 @@ Add https://swiperjs.com + Demo
 <br>
 
 # Breakpoints
+Based on [Breakpoint SASS](http://breakpoint-sass.com/)
 
-<br>
-<br>
-<br>
+Uses `get-bp` custom scss function for media queries. Can be used with predefined breakpoint names in variables.scss or with a pixel value. Predefined values are based on [Yesviz](https://yesviz.com/viewport/) values. It has a mobile first approach so it generates `min-width` rule by default if only one param is used. If a second param is added it uses `(min-width)` and `(max-width)` accordingly.
+
+Usage:
+```scss
+@include breakpoint( 1320px ) {
+  $content
+}
+```
+or
+```scss
+@include breakpoint( get_bp( $predifined-name ) ) {
+  $content
+}
+```
+or
+```scss
+@include breakpoint( get_bp( $predifined-name 0 ) ) {
+  $content
+}
+```
+Example 1:
+```scss
+@include breakpoint( 1320px ) {
+  .my-rule { display: none; }
+}
+```
+Output 1:
+```css
+@media ( min-width: 1320px ) {
+  .my-rule { display: none; }
+}
+```
+Example 2:
+```scss
+@include breakpoint( get_bp('laptop-l') ) {
+  .my-rule { display: none; }
+}
+```
+Output 2:
+```css
+@media ( min-width: 1320px ) {
+  .my-rule { display: none; }
+}
+```
+Example 3:
+```scss
+@include breakpoint( get_bp('laptop-l') 0 ) {
+  .my-rule { display: none; }
+}
+```
+Output 3:
+```css
+@media ( min-width: 0px ) and ( max-width: 1320px ) {
+  .my-rule { display: none; }
+}
+```

@@ -9,15 +9,15 @@
 7. [Hooking up with $hooker](#hooking-up-with-hooker)
 8. [SCSS](#scss)
     1. [Mixins](#mixins)
-		1. [Font Size](#font-size)
-		2. [Font Family](#font-family)
-		3. [Input Placeholder](#input-placeholder)
-		4. [Link Colors](#link-colors)
-		5. [IE 10-11](#ie10-11)
+		1. [Font Size](#1-font-size)
+		2. [Font Family](#2-font-family)
+		3. [Input Placeholder](#3-input-placeholder)
+		4. [Link Colors](#4-link-colors)
+		5. [IE 10-11](#5-ie10-11)
     2. [Functions](#functions)
-		1. [Color](#get-color)
-		2. [Width](#span)
-		3. [Gutter](#gutter)
+		1. [Color](#1-get-color)
+		2. [Width](#2-span)
+		3. [Gutter](#3-gutter)
 9. [Using traits](#using-traits)
 10. [Best practices](#best-practices)
 11. [Image optimisation](#image-optimisation)
@@ -516,7 +516,7 @@ Output:
 <br>
 
 # Image optimisation
-included but you better do it on your own before dropping files to images folder
+Image optimisation is achieved by using the [imagemin-mozjpeg](https://github.com/imagemin/imagemin-mozjpeg#readme) package. Nevertheless, it is recommended to do it on your own before dropping files to images folder to get the best results.
 
 <br>
 <br>
@@ -535,7 +535,39 @@ included but you better do it on your own before dropping files to images folder
 <br>
 
 # Fonts
-Add custom font-face
+Include custom fonts by using [Transfonter](https://transfonter.org/), a free font-face generator.
+To generate a font-face use these settings on their page: ![screenshot](https://user-images.githubusercontent.com/22823970/117682355-4338f280-b1b3-11eb-95cf-31526273f7f1.png)
+
+You can add fonts by separating them in files per `font-weight` e.g. for Graphik 700 create a file `/src/styles/base/fonts/_graphik-700.scss` and add the matching code to the file content, like this:
+```scss
+@font-face {
+  font-family: Graphik;
+  font-weight: 700;
+  font-style: normal;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(../fonts/Graphik-Bold-Web.eot);
+  src:
+    url(../fonts/Graphik-Bold-Web.eot?#iefix) format("embedded-opentype"),
+    url(../fonts/Graphik-Bold-Web.woff2) format("woff2"),
+    url(../fonts/Graphik-Bold-Web.woff) format("woff");
+}
+```
+
+Or include all the code from the same family in one file if you want.\
+Next, add it by name in `variables.scss` in the `$fonts` map.
+```scss
+/**
+ * Font settings
+ */
+$fonts: (
+    "base-size": 16,
+    "helvetica": "Helvetica, sans-serif",
+    "arial": "Arial, sans-serif",
+	"graphik": "Graphik ,sans-serif",
+);
+```
+Then you can use the font in your stylesheet by calling the `font-family` mixin: `@include font-family("graphik");`
 
 <br>
 <br>
